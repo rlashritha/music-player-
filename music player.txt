@@ -1,0 +1,100 @@
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    string song;
+    Node* next;
+    Node* prev;
+
+    Node(string s) {
+        song = s;
+        next = prev = NULL;
+    }
+};
+
+class MusicPlayer {
+private:
+    Node* head;
+    Node* current;
+
+public:
+    MusicPlayer() {
+        head = NULL;
+        current = NULL;
+    }
+
+    // Add song to playlist
+    void addSong(string song) {
+        Node* newSong = new Node(song);
+
+        if (!head) {  // first song
+            head = newSong;
+            current = newSong;
+            return;
+        }
+
+        Node* temp = head;
+        while (temp->next)
+            temp = temp->next;
+
+        temp->next = newSong;
+        newSong->prev = temp;
+    }
+
+    // Display Playlist
+    void display() {
+        Node* temp = head;
+        cout << "Playlist: ";
+        while (temp) {
+            cout << temp->song << " -> ";
+            temp = temp->next;
+        }
+        cout << "END\n";
+    }
+
+    // Play next song
+    void nextSong() {
+        if (current && current->next) {
+            current = current->next;
+            cout << "Playing: " << current->song << "\n";
+        } else {
+            cout << "No next song!\n";
+        }
+    }
+
+    // Play previous song
+    void prevSong() {
+        if (current && current->prev) {
+            current = current->prev;
+            cout << "Playing: " << current->song << "\n";
+        } else {
+            cout << "No previous song!\n";
+        }
+    }
+
+    // Show current song
+    void nowPlaying() {
+        if (current)
+            cout << "Now Playing: " << current->song << "\n";
+        else
+            cout << "No song loaded!\n";
+    }
+};
+
+int main() {
+    MusicPlayer mp;
+
+    mp.addSong("Believer");
+    mp.addSong("Shape of You");
+    mp.addSong("Heat Waves");
+
+    mp.display();
+    mp.nowPlaying();
+
+    mp.nextSong();
+    mp.nextSong();
+    mp.nextSong();
+
+    mp.prevSong();
+}
